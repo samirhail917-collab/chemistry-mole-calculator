@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chemistry Mole Calculator</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#eef6ff;color:#17233b;margin:0;padding:32px}
+main{max-width:720px;margin:auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 10px 30px #0002}
+label{display:block;margin:16px 0 6px;font-weight:650}
+input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #b8c7dd;width:100%;box-sizing:border-box}
+button{background:#1769e0;color:#fff;border:0;margin-top:20px;cursor:pointer;font-weight:700}
+#out{background:#eaf3ff;padding:16px;border-radius:12px;margin-top:20px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+<h1>⚗️ Chemistry Mole Calculator</h1>
+<p>Convert a sample mass into moles and number of particles. A quick study aid for chemistry students.</p>
+<label for="mass">Mass (grams)</label>
+<input id="mass" type="number" step="any" value="18">
+<label for="mr">Molar mass (g/mol)</label>
+<input id="mr" type="number" step="any" value="18">
+<button id="go">Calculate</button>
+<div id="out" aria-live="polite"></div>
+<p><strong>Formula:</strong> moles = mass ÷ molar mass. Particles = moles × 6.022 × 10<sup>23</sup>.</p>
+</main>
+<script>
+const out=document.getElementById('out');
+function calc(){
+const mass=Number(document.getElementById('mass').value);
+const mr=Number(document.getElementById('mr').value);
+if(!(mass>=0)||!(mr>0)){out.textContent='Please enter a mass of 0 or more and a molar mass above 0.';return;}
+const moles=mass/mr;
+const particles=moles*6.022e23;
+out.innerHTML='<strong>Working:</strong> '+mass+' ÷ '+mr+' = '+moles.toPrecision(6)+' mol<br><strong>Particles:</strong> '+particles.toExponential(4);
+}
+document.getElementById('go').addEventListener('click',calc);
+calc();
+</script>
+</body>
+</html>
